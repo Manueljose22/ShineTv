@@ -9,11 +9,29 @@ export default function RootLayout() {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } }
   }));
+
   return <QueryClientProvider client={queryClient}>
-    <StatusBar style="light" backgroundColor={theme.colors.background}/>
-    <Stack screenOptions={{headerShown:false,contentStyle:{backgroundColor:theme.colors.background},animation:"fade_from_bottom"}}>
-      <Stack.Screen name="(tabs)"/>
-      <Stack.Screen name="player/[id]" options={{headerShown:true,title:"A reproduzir",headerTintColor:theme.colors.text,headerStyle:{backgroundColor:theme.colors.background}}}/>
+    <StatusBar style="light" />
+    <Stack screenOptions={{
+      headerShown: false,
+      contentStyle: {
+        backgroundColor: theme.colors.background
+      },
+      animation: "fade_from_bottom"
+    }
+    }>
+
+      <Stack.Screen name="(tabs)" />
+      
+      <Stack.Screen name="player/[id]"
+        options={{
+          headerShown: true, title: "A reproduzir",
+          headerTintColor: theme.colors.text,
+          headerStyle: {
+            backgroundColor: theme.colors.background
+          }
+        }
+        } />
     </Stack>
   </QueryClientProvider>;
 }
