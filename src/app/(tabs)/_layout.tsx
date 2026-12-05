@@ -20,10 +20,10 @@ export default function TabLayout() {
       options={{title:"Explorar",tabBarIcon: ({ color, size }) => <MagnifyingGlassIcon color={"#FFF"} size={size}/>}}
     />
 
-    <Tabs.Screen 
+    {/* <Tabs.Screen 
       name="countries" 
       options={{title:"Países",tabBarIcon: ({ color, size }) => <GlobeIcon color={"#FFF"} size={size}/>}}
-    />
+    /> */}
 
     <Tabs.Screen 
       name="favorites" 

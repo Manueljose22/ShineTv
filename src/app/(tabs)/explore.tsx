@@ -147,7 +147,7 @@ export default function ExploreScreen() {
           ListEmptyComponent={<EmptyState title="Nenhum canal encontrado" message="Experimenta outra pesquisa ou remove o filtro selecionado." />}
           ListFooterComponent={filtered.length > 250 ? (
             <Text className="py-3.5 text-center text-[11px] text-shinetv-muted">A mostrar os primeiros 250 resultados. Refina a pesquisa para encontrar outros canais.</Text>
-          ) : null}
+          ) : undefined}
           keyboardShouldPersistTaps="handled"
           initialNumToRender={12}
           maxToRenderPerBatch={12}
