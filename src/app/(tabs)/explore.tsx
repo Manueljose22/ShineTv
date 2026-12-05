@@ -1,5 +1,6 @@
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
-import { FlatList, ListRenderItemInfo, SafeAreaView, Text, TextInput, View } from "react-native";
+import { FlatList, ListRenderItemInfo, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams } from "expo-router";
 import { ChannelCard, EmptyState, LoadingState, ScreenHeading } from "../../components";
 import { theme } from "../../constants/theme";
