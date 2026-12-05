@@ -62,8 +62,8 @@ async function loadChannelCountryMap(): Promise<Map<string, string>> {
       })
     ]);
 
-    const countryNames = new Map(
-      countriesResponse.data.map((country) => [country.code.toUpperCase(), country.name])
+    const countryNames = new Map<string, string>(
+      countriesResponse.data.map((country) => [country.code.toUpperCase(), country.name] as const)
     );
     const channelCountries = new Map<string, string>();
 
