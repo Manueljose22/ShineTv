@@ -12,8 +12,20 @@ export interface Channel {
   tvgId: string | null;
 }
 
+interface IptvOrgChannel {
+  id: string;
+  country: string | null;
+}
+
+interface IptvOrgCountry {
+  code: string;
+  name: string;
+}
+
 const PLAYLIST_URL = "https://iptv-org.github.io/iptv/index.m3u";
-const ATTRIBUTE_PATTERN = /([\w-]+)="([^"]*)"/g;
+const CHANNELS_METADATA_URL = "https://iptv-org.github.io/api/channels.json";
+const COUNTRIES_METADATA_URL = "https://iptv-org.github.io/api/countries.json";
+const ATTRIBUTE_PATTERN = /([\\w-]+)="([^"]*)"/g;
 let databasePromise: ReturnType<typeof SQLite.openDatabaseAsync> | null = null;
 
 function parseAttributes(line: string): Record<string, string> {
@@ -25,7 +37,7 @@ function splitValues(value?: string): string[] {
   return value ? [...new Set(value.split(/[;,]/).map((v) => v.trim()).filter(Boolean))] : [];
 }
 function slug(value: string): string {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
+  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
 }
 function hash(value: string): string {
   let result = 2166136261;
@@ -33,12 +45,60 @@ function hash(value: string): string {
   return (result >>> 0).toString(36);
 }
 
+/**
+ * Resolves IPTV-org channel IDs (tvg-id) to readable country names.
+ * The metadata lookup is optional: the M3U catalog remains usable if it fails.
+ */
+async function loadChannelCountryMap(): Promise<Map<string, string>> {
+  try {
+    const [channelsResponse, countriesResponse] = await Promise.all([
+      axios.get<IptvOrgChannel[]>(CHANNELS_METADATA_URL, {
+        timeout: 30000,
+        headers: { Accept: "application/json" }
+      }),
+      axios.get<IptvOrgCountry[]>(COUNTRIES_METADATA_URL, {
+        timeout: 30000,
+        headers: { Accept: "application/json" }
+      })
+    ]);
+
+    const countryNames = new Map(
+      countriesResponse.data.map((country) => [country.code.toUpperCase(), country.name])
+    );
+    const channelCountries = new Map<string, string>();
+
+    for (const channel of channelsResponse.data) {
+      if (!channel.id || !channel.country) continue;
+      const code = channel.country.toUpperCase();
+      channelCountries.set(channel.id, countryNames.get(code) ?? code);
+    }
+
+    return channelCountries;
+  } catch (error) {
+    console.warn("[ShineTv] Não foi possível carregar os metadados de países.", error);
+    return new Map();
+  }
+}
+
+function addCountryMetadata(
+  channels: Channel[],
+  countryByChannelId: Map<string, string>
+): Channel[] {
+  return channels.map((channel) => {
+    const country = channel.tvgId
+      ? countryByChannelId.get(channel.tvgId)
+      : undefined;
+
+    return country ? { ...channel, countries: [country] } : channel;
+  });
+}
+
 export function parseM3U(content: string): Channel[] {
   const channels: Channel[] = [];
   const seen = new Set<string>();
   let pending: { attributes: Record<string, string>; name: string } | null = null;
 
-  for (const raw of content.replace(/^\uFEFF/, "").split(/\r?\n/)) {
+  for (const raw of content.replace(/^\\uFEFF/, "").split(/\\r?\\n/)) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith("#EXTINF:")) {
@@ -52,7 +112,7 @@ export function parseM3U(content: string): Channel[] {
     if (!pending || line.startsWith("#")) continue;
     const current = pending;
     pending = null;
-    if (!/^https?:\/\//i.test(line) || !current.name) continue;
+    if (!/^https?:\\/\\//i.test(line) || !current.name) continue;
 
     const tvgId = current.attributes["tvg-id"] || null;
     const id = tvgId || `${slug(current.name)}-${hash(line)}`;
@@ -149,12 +209,18 @@ export async function toggleFavorite(id: string): Promise<boolean> {
 }
 export async function loadChannelCatalog(): Promise<Channel[]> {
   try {
-    const response = await axios.get<string>(PLAYLIST_URL, {
-      responseType: "text", timeout: 90000,
-      headers: { Accept: "application/vnd.apple.mpegurl, text/plain, */*" }
-    });
-    const channels = parseM3U(response.data);
-    if (!channels.length) throw new Error("A playlist não contém canais válidos.");
+    const [response, countryByChannelId] = await Promise.all([
+      axios.get<string>(PLAYLIST_URL, {
+        responseType: "text", timeout: 90000,
+        headers: { Accept: "application/vnd.apple.mpegurl, text/plain, */*" }
+      }),
+      loadChannelCountryMap()
+    ]);
+
+    const parsedChannels = parseM3U(response.data);
+    if (!parsedChannels.length) throw new Error("A playlist não contém canais válidos.");
+
+    const channels = addCountryMetadata(parsedChannels, countryByChannelId);
     await saveChannels(channels);
     return channels;
   } catch (error) {
