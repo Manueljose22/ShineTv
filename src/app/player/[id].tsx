@@ -9,7 +9,7 @@ import { theme } from "../../constants/theme";
 function ChannelPlayer({url,title}:{url:string;title:string}) {
   const player=useVideoPlayer(url,instance=>{instance.play();});
   return <View style={styles.container}>
-    <VideoView player={player} style={styles.video} contentFit="contain" nativeControls allowsPictureInPicture/>
+    <VideoView player={player} style={styles.video} contentFit="contain" nativeControls/>
     <Text style={styles.title}>{title}</Text>
     <Text style={styles.helper}>A transmissão depende da disponibilidade e das permissões do emissor.</Text>
   </View>;

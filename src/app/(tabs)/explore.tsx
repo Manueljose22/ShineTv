@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { AppScreen, ChannelCard, EmptyState, LoadingState, ScreenHeading } from "../../components";
@@ -9,6 +9,7 @@ export default function ExploreScreen() {
   const params=useLocalSearchParams<{category?:string;search?:string}>();
   const [search,setSearch]=useState(params.search??"");
   const [selected,setSelected]=useState(params.category??"Todas");
+  useEffect(()=>{setSearch(params.search??"");setSelected(params.category??"Todas");},[params.search,params.category]);
   const query=useChannels();
   const favoritesQuery=useFavoriteIds();
   const toggle=useToggleFavorite();
