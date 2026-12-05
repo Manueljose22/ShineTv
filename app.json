@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "NexaTV",
-    "slug": "nexatv",
+    "name": "ShineTv",
+    "slug": "shinetv",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/images/icon.png",
-    "scheme": "nexatv",
+    "scheme": "shinetv",
     "userInterfaceStyle": "dark",
     "android": {
       "adaptiveIcon": {

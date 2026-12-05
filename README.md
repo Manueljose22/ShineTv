@@ -1,4 +1,4 @@
-# NexaTV
+# ShineTv
 
 Aplicação Android gratuita para descobrir e reproduzir canais de televisão online de diferentes países.
 
@@ -44,4 +44,4 @@ npx expo-doctor
 
 ## Direitos de transmissão
 
-A presença de um stream numa playlist pública não significa, por si só, que exista autorização para redistribuí-lo ou incluí-lo numa aplicação comercial. Antes de publicar o NexaTV, devem ser verificados os direitos e as condições de utilização de cada emissor. A aplicação não deve retransmitir nem fazer proxy dos streams.
+A presença de um stream numa playlist pública não significa, por si só, que exista autorização para redistribuí-lo ou incluí-lo numa aplicação comercial. Antes de publicar o ShineTv, devem ser verificados os direitos e as condições de utilização de cada emissor. A aplicação não deve retransmitir nem fazer proxy dos streams.

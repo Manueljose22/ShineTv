@@ -16,7 +16,7 @@ export default function HomeScreen() {
 
   return <AppScreen>
     <View style={styles.topBar}>
-      <View style={styles.brandRow}><View style={styles.brandMark}><Text style={styles.brandMarkText}>N</Text></View><Text style={styles.brand}>Nexa<Text style={styles.brandAccent}>TV</Text></Text></View>
+      <View style={styles.brandRow}><View style={styles.brandMark}><Text style={styles.brandMarkText}>N</Text></View><Text style={styles.brand}>Shine<Text style={styles.brandAccent}>TV</Text></Text></View>
       <View style={styles.livePill}><View style={styles.liveDot}/><Text style={styles.liveText}>LIVE TV</Text></View>
     </View>
     <ScreenHeading eyebrow="Televisão sem fronteiras" title="O mundo na tua tela." subtitle="Descobre canais gratuitos de diferentes países e acompanha transmissões ao vivo."/>
@@ -35,7 +35,7 @@ export default function HomeScreen() {
     {query.isLoading?<LoadingState/>:null}
     {query.isError&&!channels.length?<EmptyState title="Não foi possível carregar o catálogo" message="Verifica a tua ligação à internet e tenta novamente."/>:null}
     {channels.slice(0,5).map(channel=><ChannelCard key={channel.id} channel={channel} isFavorite={favoriteIds.has(channel.id)} onToggleFavorite={id=>toggle.mutate(id)}/>)}
-    <Text style={styles.footer}>NexaTV · Entretenimento global, gratuito.</Text>
+    <Text style={styles.footer}>ShineTv · Entretenimento global, gratuito.</Text>
   </AppScreen>;
 }
 const styles=StyleSheet.create({
