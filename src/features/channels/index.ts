@@ -25,7 +25,7 @@ interface IptvOrgCountry {
 const PLAYLIST_URL = "https://iptv-org.github.io/iptv/index.m3u";
 const CHANNELS_METADATA_URL = "https://iptv-org.github.io/api/channels.json";
 const COUNTRIES_METADATA_URL = "https://iptv-org.github.io/api/countries.json";
-const ATTRIBUTE_PATTERN = /([\\w-]+)="([^"]*)"/g;
+const ATTRIBUTE_PATTERN = /([\w-]+)="([^"]*)"/g;
 let databasePromise: ReturnType<typeof SQLite.openDatabaseAsync> | null = null;
 
 function parseAttributes(line: string): Record<string, string> {
@@ -37,7 +37,7 @@ function splitValues(value?: string): string[] {
   return value ? [...new Set(value.split(/[;,]/).map((v) => v.trim()).filter(Boolean))] : [];
 }
 function slug(value: string): string {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
 }
 function hash(value: string): string {
   let result = 2166136261;
@@ -98,7 +98,7 @@ export function parseM3U(content: string): Channel[] {
   const seen = new Set<string>();
   let pending: { attributes: Record<string, string>; name: string } | null = null;
 
-  for (const raw of content.replace(/^\\uFEFF/, "").split(/\\r?\\n/)) {
+  for (const raw of content.replace(/^\uFEFF/, "").split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith("#EXTINF:")) {
@@ -112,7 +112,7 @@ export function parseM3U(content: string): Channel[] {
     if (!pending || line.startsWith("#")) continue;
     const current = pending;
     pending = null;
-    if (!/^https?:\\/\\//i.test(line) || !current.name) continue;
+    if (!/^https?:\/\//i.test(line) || !current.name) continue;
 
     const tvgId = current.attributes["tvg-id"] || null;
     const id = tvgId || `${slug(current.name)}-${hash(line)}`;
