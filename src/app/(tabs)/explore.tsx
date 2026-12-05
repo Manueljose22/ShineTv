@@ -4,6 +4,7 @@ import { useLocalSearchParams } from "expo-router";
 import { AppScreen, ChannelCard, EmptyState, LoadingState, ScreenHeading } from "../../components";
 import { theme } from "../../constants/theme";
 import { useChannels, useFavoriteIds, useToggleFavorite } from "../../hooks";
+import { translateCategory } from "../../features/channels";
 
 export default function ExploreScreen() {
   const params = useLocalSearchParams<{ category?: string; search?: string }>();
@@ -19,12 +20,12 @@ export default function ExploreScreen() {
   const toggle = useToggleFavorite();
   const channels = query.data ?? [];
   const favoriteIds = useMemo(() => new Set(favoritesQuery.data ?? []), [favoritesQuery.data]);
-  const categories = useMemo(() => ["Todas", ...new Set(channels.flatMap(c => c.categories))].slice(0, 18), [channels]);
+  const categories = useMemo(() => ["Todas", ...new Set(channels.flatMap(c => c.categories.map(translateCategory)))].slice(0, 18), [channels]);
   const filtered = useMemo(() => {
     const term = search.trim().toLocaleLowerCase();
     return channels.filter(channel => {
-      const matchesText = !term || channel.name.toLocaleLowerCase().includes(term) || channel.countries.some(v => v.toLocaleLowerCase().includes(term)) || channel.categories.some(v => v.toLocaleLowerCase().includes(term));
-      const matchesCategory = selected === "Todas" || channel.categories.some(v => v.toLowerCase() === selected.toLowerCase());
+      const matchesText = !term || channel.name.toLocaleLowerCase().includes(term) || channel.countries.some(v => v.toLocaleLowerCase().includes(term)) || channel.categories.some(v => translateCategory(v).toLocaleLowerCase().includes(term));
+      const matchesCategory = selected === "Todas" || channel.categories.some(v => translateCategory(v).toLowerCase() === selected.toLowerCase());
       return matchesText && matchesCategory;
     });
   }, [channels, search, selected]);
