@@ -36,6 +36,53 @@ function parseAttributes(line: string): Record<string, string> {
 function splitValues(value?: string): string[] {
   return value ? [...new Set(value.split(/[;,]/).map((v) => v.trim()).filter(Boolean))] : [];
 }
+
+const CATEGORY_TRANSLATIONS: Record<string, string> = {
+  news: "Notícias",
+  sports: "Desporto",
+  sport: "Desporto",
+  movies: "Filmes",
+  movie: "Filmes",
+  kids: "Infantil",
+  children: "Infantil",
+  child: "Infantil",
+  music: "Música",
+  documentary: "Documentários",
+  documentaries: "Documentários",
+  entertainment: "Entretenimento",
+  lifestyle: "Estilo de vida",
+  religious: "Religião",
+  religion: "Religião",
+  business: "Negócios",
+  education: "Educação",
+  travel: "Viagens",
+  tourism: "Turismo",
+  weather: "Meteorologia",
+  cooking: "Culinária",
+  food: "Culinária",
+  series: "Séries",
+  general: "Geral",
+  animation: "Animação",
+  classic: "Clássicos",
+  comedy: "Comédia",
+  culture: "Cultura",
+  family: "Família",
+  gaming: "Jogos",
+  health: "Saúde",
+  history: "História",
+  local: "Local",
+  outdoor: "Ar livre",
+  public: "Público",
+  science: "Ciência",
+  shop: "Compras",
+  technology: "Tecnologia",
+  xxx: "Adulto",
+};
+
+function translateCategory(value: string): string {
+  const key = value.trim().toLowerCase();
+  return CATEGORY_TRANSLATIONS[key] ?? value.trim();
+}
 function slug(value: string): string {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
 }
