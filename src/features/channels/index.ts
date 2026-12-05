@@ -79,7 +79,7 @@ const CATEGORY_TRANSLATIONS: Record<string, string> = {
   xxx: "Adulto",
 };
 
-function translateCategory(value: string): string {
+export function translateCategory(value: string): string {
   const key = value.trim().toLowerCase();
   return CATEGORY_TRANSLATIONS[key] ?? value.trim();
 }
@@ -170,7 +170,7 @@ export function parseM3U(content: string): Channel[] {
       name: current.name,
       logo: current.attributes["tvg-logo"] || null,
       countries: splitValues(current.attributes["tvg-country"] || current.attributes.country),
-      categories: splitValues(current.attributes["group-title"] || current.attributes.category).map(translateCategory),
+      categories: splitValues(current.attributes["group-title"] || current.attributes.category),
       languages: splitValues(current.attributes["tvg-language"] || current.attributes.language),
       streamUrl: line,
       tvgId
