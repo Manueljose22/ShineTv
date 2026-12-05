@@ -220,6 +220,17 @@ export async function loadChannelCatalog(): Promise<Channel[]> {
     const parsedChannels = parseM3U(response.data);
     if (!parsedChannels.length) throw new Error("A playlist não contém canais válidos.");
 
+    // Preserve previously resolved countries if the metadata API is temporarily unavailable.
+    if (!countryByChannelId.size) {
+      const cachedChannels = await getCachedChannels();
+      for (const cachedChannel of cachedChannels) {
+        const country = cachedChannel.countries[0];
+        if (cachedChannel.tvgId && country) {
+          countryByChannelId.set(cachedChannel.tvgId, country);
+        }
+      }
+    }
+
     const channels = addCountryMetadata(parsedChannels, countryByChannelId);
     await saveChannels(channels);
     return channels;
