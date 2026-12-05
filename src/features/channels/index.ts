@@ -53,11 +53,11 @@ async function loadChannelCountryMap(): Promise<Map<string, string>> {
   try {
     const [channelsResponse, countriesResponse] = await Promise.all([
       axios.get<IptvOrgChannel[]>(CHANNELS_METADATA_URL, {
-        timeout: 30000,
+        timeout: 60000,
         headers: { Accept: "application/json" }
       }),
       axios.get<IptvOrgCountry[]>(COUNTRIES_METADATA_URL, {
-        timeout: 30000,
+        timeout: 60000,
         headers: { Accept: "application/json" }
       })
     ]);
