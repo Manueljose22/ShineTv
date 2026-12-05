@@ -13,7 +13,7 @@ export interface Channel {
 }
 
 const PLAYLIST_URL = "https://iptv-org.github.io/iptv/index.m3u";
-const ATTRIBUTE_PATTERN = /([\\w-]+)="([^"]*)"/g;
+const ATTRIBUTE_PATTERN = /([\w-]+)="([^"]*)"/g;
 let databasePromise: ReturnType<typeof SQLite.openDatabaseAsync> | null = null;
 
 function parseAttributes(line: string): Record<string, string> {
@@ -25,7 +25,7 @@ function splitValues(value?: string): string[] {
   return value ? [...new Set(value.split(/[;,]/).map((v) => v.trim()).filter(Boolean))] : [];
 }
 function slug(value: string): string {
-  return value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "channel";
 }
 function hash(value: string): string {
   let result = 2166136261;
@@ -38,7 +38,7 @@ export function parseM3U(content: string): Channel[] {
   const seen = new Set<string>();
   let pending: { attributes: Record<string, string>; name: string } | null = null;
 
-  for (const raw of content.replace(/^\\uFEFF/, "").split(/\\r?\\n/)) {
+  for (const raw of content.replace(/^\uFEFF/, "").split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith("#EXTINF:")) {
