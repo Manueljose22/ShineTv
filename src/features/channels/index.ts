@@ -52,7 +52,7 @@ export function parseM3U(content: string): Channel[] {
     if (!pending || line.startsWith("#")) continue;
     const current = pending;
     pending = null;
-    if (!/^https?:\\/\\//i.test(line) || !current.name) continue;
+    if (!/^https?:\/\//i.test(line) || !current.name) continue;
 
     const tvgId = current.attributes["tvg-id"] || null;
     const id = tvgId || `${slug(current.name)}-${hash(line)}`;
