@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { AppScreen, ChannelCard, EmptyState, LoadingState, ScreenHeading } from "../../components";
 import { useChannels, useFavoriteIds, useToggleFavorite } from "../../hooks";
 
-const categories = ["News", "Sports", "Movies", "Kids", "Music", "Documentary"];
+const categories = ["Notícias", "Desporto", "Filmes", "Infantil", "Música", "Documentários"];
 
 export default function HomeScreen() {
   const query = useChannels();
