@@ -14,9 +14,9 @@ export default function CountriesScreen() {
 
   return (
     <AppScreen>
-      <ScreenHeading eyebrow="Descobre o mundo" title="Por países" subtitle="Encontra transmissões organizadas pela área de emissão indicada na playlist." />
+      <ScreenHeading eyebrow="Descobre o mundo" title="Por países" subtitle="Encontra canais organizados pelo país de origem, com base nos metadados do catálogo." />
       {query.isLoading ? <LoadingState label="A organizar os países..." /> : null}
-      {!query.isLoading && !countries.length ? <EmptyState title="Informação de país indisponível" message="A playlist atual não identificou países nos metadados. Continua a explorar o catálogo global." /> : null}
+      {!query.isLoading && !countries.length ? <EmptyState title="Informação de país indisponível" message="Não foi possível associar países aos canais carregados. Verifica a ligação e tenta novamente." /> : null}
       {countries.map(([country, count]) => (
         <Pressable key={country} onPress={() => router.push({ pathname: "/(tabs)/explore", params: { search: country } })} className="mb-2.5 flex-row items-center rounded-[15px] border border-[#24324A] bg-shinetv-surface p-3.5" style={({ pressed }) => pressed ? { opacity: 0.7 } : undefined}>
           <View className="h-[42px] w-[42px] items-center justify-center rounded-[13px] bg-shinetv-elevated">
