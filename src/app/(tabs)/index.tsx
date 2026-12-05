@@ -18,9 +18,9 @@ export default function HomeScreen() {
     <AppScreen>
       <View className="mb-7 flex-row items-center justify-between">
         <View className="flex-row items-center gap-2">
-          <View className="h-[34px] w-[34px] items-center justify-center rounded-[11px] bg-shinetv-primary">
+          {/* <View className="h-[34px] w-[34px] items-center justify-center rounded-[11px] bg-shinetv-primary">
             <Text className="text-xl font-black text-white">S</Text>
-          </View>
+          </View> */}
           <Text className="text-xl font-extrabold tracking-tight text-shinetv-text">
             Shine<Text className="text-shinetv-accent">TV</Text>
           </Text>
