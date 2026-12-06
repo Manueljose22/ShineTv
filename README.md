@@ -1,4 +1,4 @@
-# ShineTv
+# ShineTv - App Mobile
 
 Aplicação Android gratuita para descobrir e reproduzir canais de televisão online de diferentes países.
 
