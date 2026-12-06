@@ -1,0 +1,42 @@
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+      width="1024" height="1024" viewBox="0 0 1024 1024">
+      
+    <defs>
+      <linearGradient id="tvGradient" x1="180" y1="180" x2="850" y2="850" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#45C7FF"/>
+        <stop offset="100%" stop-color="#1765FF"/>
+      </linearGradient>
+      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="13" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <rect width="1024" height="1024" fill="#080D18"/>
+
+    <g fill="none" stroke="url(#tvGradient)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+      <rect x="190" y="270" width="644" height="450" rx="92"/>
+      <path d="M390 785 H634"/>
+      <path d="M512 720 V785"/>
+    </g>
+
+    <path d="M445 390 L445 600 L630 495 Z"
+      fill="#45C7FF"
+      stroke="none"/>
+
+    
+      <text x="512" y="900"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="43"
+        font-weight="700"
+        letter-spacing="5"
+        fill="#45C7FF">SUA TV NO BOLSO</text>
+    
+  
+    </svg>
+  
